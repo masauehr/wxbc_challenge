@@ -1,0 +1,7 @@
+# 主催者配布の資料は再配布しない
+*.pdf
+*.zip
+jmadata/
+challenge4-2/
+.DS_Store
+SetupColab4-2/
