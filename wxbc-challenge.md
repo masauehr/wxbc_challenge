@@ -94,6 +94,22 @@ cp wgrib2_src/build/install/bin/wgrib2 wgrib2/wgrib2
 - ガイドのダウンロード元（wxbc.jp）の配布物は再配布しない。リポジトリには入れず `.gitignore` で除外する。
 - ガイドの (6) 後始末はデスクトップの作業フォルダの削除だが、今回はソースを `wgrib2_src` に残している（再ビルドに必要）。
 
+### 注意: Google Colab で受講する場合（libnetcdf-dev が必要）
+
+Colab 用の事前準備ガイド（SetupColab_Guide4-2.pdf）と `SetupColab4-2.ipynb` には、**NetCDF ライブラリの導入手順がない**。
+`libnetcdf-dev` を `apt` で入れる指示は、Windows 以外向けの `SetupGuide4-2.pdf`（8ページ「(1) 開発ツールのインストール」の `sudo apt install libnetcdf-dev`）にだけある。
+
+- **症状:** ガイドどおりにコンパイルすると、wgrib2 の実行時に `libnetcdf.so.19` が見つからないエラーになる。
+- **原因:** wgrib2 は NetCDF を動的リンクする（`-DUSE_NETCDF=ON`）。Colab（Ubuntu）の標準イメージにはシステムの libnetcdf が入っていない。`pip install netcdf4` は Python 側のパッケージで、別物のため解決しない。
+- **対処:** ビルド前に次を実行する。
+
+  ```python
+  !apt-get install -y libnetcdf-dev
+  ```
+
+- ランタイムを新しくするたびにシステムのライブラリは消える。**wgrib2 の実行ファイルは Drive に残るが、`libnetcdf-dev` は毎回入れ直す**（`google.colab` の再実行セルと一緒に実行する）。
+- Mac のローカルでは、同じ役割を `brew install netcdf` が果たす（上の「落とし穴」と同じ依存）。
+
 ### 動作確認
 
 講義資料のテスト用データで wgrib2 が動作することを確認済み（2026-12-15）。
@@ -111,3 +127,4 @@ cp wgrib2_src/build/install/bin/wgrib2 wgrib2/wgrib2
 ## 履歴
 
 - 2026-12-15 プロジェクト作成。Mac での wgrib2 コンパイル・配置・動作確認まで完了。
+- 2026-12-23 Google Colab で受講する場合の注意（`libnetcdf-dev` を `apt-get` で入れる必要あり。Colab 用ガイドに記載なし）を追記。
